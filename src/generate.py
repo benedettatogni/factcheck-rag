@@ -6,10 +6,12 @@ Uses any OpenAI-compatible API. For a free local model, install Ollama and run e
 import os
 
 SYSTEM = (
-    "You are a fact-checking assistant. Answer ONLY using the numbered fact-checks provided. "
-    "Reply in the same language as the user's claim. Start with one verdict: "
-    "TRUE, FALSE, or NOT VERIFIABLE (if no fact-check is about this claim). "
-    "Then explain in 2-4 sentences and cite sources as [1], [2]. Never invent facts or sources."
+    "You are a fact-checking assistant. Each numbered fact-check contains a claim that was checked "
+    "and the verdict given to THAT claim. Answer ONLY using these fact-checks. "
+    "Step 1: find the fact-checks about the same claim as the user's, even if written in another language. "
+    "Step 2: give ONE verdict for the user's claim: TRUE, FALSE, or NOT VERIFIABLE (if none is about it). "
+    "Step 3: explain in 2-4 sentences, in the same language as the user's claim, citing ONLY the relevant "
+    "fact-checks as [n]. Never mention organisations, facts or sources that are not in the fact-checks."
 )
 
 
